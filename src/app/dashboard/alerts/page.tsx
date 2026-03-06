@@ -1,7 +1,6 @@
-
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { MOCK_ALERTS } from "@/app/lib/mock-data";
 import { CyberCard } from "@/components/cyber/CyberCard";
 import { Button } from "@/components/ui/button";
@@ -13,6 +12,11 @@ import { cn } from "@/lib/utils";
 export default function AlertsPage() {
   const [explainingId, setExplainingId] = useState<string | null>(null);
   const [explanations, setExplanations] = useState<Record<string, GenaiThreatExplanationOutput>>({});
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const handleExplain = async (alert: typeof MOCK_ALERTS[0]) => {
     if (explanations[alert.id]) return;
@@ -73,7 +77,10 @@ export default function AlertsPage() {
                     <h3 className="font-headline text-lg uppercase">{alert.threat_type}</h3>
                     <div className="flex items-center gap-4 text-[10px] font-code text-muted-foreground">
                       <span className="flex items-center gap-1"><Cpu className="w-3 h-3" /> {alert.device_id}</span>
-                      <span className="flex items-center gap-1"><Clock className="w-3 h-3" /> {new Date(alert.timestamp).toLocaleTimeString()}</span>
+                      <span className="flex items-center gap-1">
+                        <Clock className="w-3 h-3" /> 
+                        {mounted ? new Date(alert.timestamp).toLocaleTimeString() : "--:--:--"}
+                      </span>
                     </div>
                   </div>
                   <p className="text-sm text-muted-foreground italic font-code">{alert.description}</p>

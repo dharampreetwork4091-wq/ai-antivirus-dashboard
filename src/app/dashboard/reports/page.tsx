@@ -1,6 +1,6 @@
-
 "use client";
 
+import { useState, useEffect } from "react";
 import { CyberCard } from "@/components/cyber/CyberCard";
 import { Button } from "@/components/ui/button";
 import { Download, FileText, Filter, TrendingUp, AlertTriangle, ShieldCheck } from "lucide-react";
@@ -25,12 +25,20 @@ const SEVERITY_DATA = [
 ];
 
 export default function ReportsPage() {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-2xl font-headline text-primary uppercase leading-none">Security Reports</h2>
-          <p className="text-xs font-code text-muted-foreground mt-1">PERIOD: LAST 30 DAYS | GENERATED: {new Date().toLocaleDateString()}</p>
+          <p className="text-xs font-code text-muted-foreground mt-1">
+            PERIOD: LAST 30 DAYS | GENERATED: {mounted ? new Date().toLocaleDateString() : "--/--/----"}
+          </p>
         </div>
         <div className="flex gap-2">
           <Button variant="outline" size="sm" className="font-headline text-[10px] uppercase">

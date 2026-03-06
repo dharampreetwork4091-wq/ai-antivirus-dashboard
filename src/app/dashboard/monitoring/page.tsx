@@ -1,7 +1,6 @@
-
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { MOCK_DEVICES } from "@/app/lib/mock-data";
 import { CyberCard } from "@/components/cyber/CyberCard";
 import { Badge } from "@/components/ui/badge";
@@ -13,6 +12,11 @@ import { cn } from "@/lib/utils";
 
 export default function MonitoringPage() {
   const [searchTerm, setSearchTerm] = useState("");
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const filteredDevices = MOCK_DEVICES.filter(d => 
     d.name.toLowerCase().includes(searchTerm.toLowerCase()) || 
@@ -93,7 +97,10 @@ export default function MonitoringPage() {
                 </div>
 
                 <div className="flex items-center gap-4 text-[10px] font-code text-muted-foreground">
-                   <span className="flex items-center gap-1"><Cpu className="w-3 h-3" /> CPU: {Math.floor(Math.random() * 20)}%</span>
+                   <span className="flex items-center gap-1">
+                     <Cpu className="w-3 h-3" /> 
+                     CPU: {mounted ? Math.floor((i * 13) % 20) + 2 : "--"}%
+                   </span>
                    <span className="flex items-center gap-1"><Shield className="w-3 h-3" /> POLICY: {device.policy_id}</span>
                 </div>
               </div>
